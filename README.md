@@ -108,4 +108,4 @@ Last checked: [[date]].
 
 ## Licence
 
-[[INPUT 16: choose one, e.g. MIT, and add a LICENSE file]]
+MIT, see [LICENSE](LICENSE).
