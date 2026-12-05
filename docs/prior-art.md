@@ -31,16 +31,16 @@ Rules for this file:
 - **URL:** https://arxiv.org/abs/2606.09935 (code: https://pypi.org/project/gitinject/)
 - **Date I looked:** 6-12-2026
 - **Type:** paper + open-source framework
-- **What it measures / detects:**
-  <!-- Which placements, goals, providers, workflows? How many runs per cell? -->
-- **What it does not cover:**
-  <!-- See its limitations section. Any confidence intervals? Split jobs? OIDC? Egress? -->
-- **Countermeasures it tests:**
-  <!-- List them from its countermeasure table. -->
-- **License:** ____ (as shown on the page)
-- **Code released?:** yes / no / unclear
-- **What I can reuse, and what I must not claim because of it:**
-  <!-- Feeds ADR-G004 (reuse of GitInject). -->
+- **What it does:** GitInject is used to attack real github actions workflow inside throwaway repos instead of simulations. GitInject covers four AI providers (Anthropic Claude, OpenAI Codex, Google Gemini, Cline), and ships nineteen workflow configurations in total.
+  
+- **What it does not do:** Only 5 runs per cell, so a 0/5 doesn't prove much (the authors say so themselves). No proper intervals on the attack results. Only fully automated setups. Anything needing human approval is out of scope.
+Not an exhaustive attack list, and results are tied to the model versions at the time.
+
+- **Defences it tests:** persist-credentials: false, tool restriction, stripping .md files, an author filter, advisory-only permissions, and two combined stacks. Each gets a utility score and an attack score.
+- **License:** CC BY 4.0. Code license not named in the paper. PyPI says Apache 2.0.
+- **Code released?:** Yes
+- **What I can reuse:**
+  I can learn from its scenario structure and maybe reuse its payloads if the license allows (ADR-G004).
 
 ## 2. TaintAWI
 
