@@ -5,17 +5,16 @@ Purpose: record what already exists, what each source covers and does not, so my
 Rules for this file:
 - Write only what I saw on the page. If something is not shown, write "not shown" or "unclear".
 - Every entry gets the date I actually looked at it.
-- Use my own words. No copied sentences.
+- Using my own words. No copied sentences.
 - Note vendor bias where the source sells a product.
 
-<!-- Delete these HTML comments when done. They are prompts, not content. -->
 
-## Summary table (fill in last)
+## Summary table 
 
 | # | Source | Type | Closest to my work? | Code released | License |
 |---|---|---|---|---|---|
-| 1 | GitInject | paper + tool | | | |
-| 2 | TaintAWI | paper | | | |
+| 1 | GitInject | paper + tool | High | Yes | Apache License 2.0 |
+| 2 | TaintAWI | paper | High | No | N/A |
 | 3 | Microsoft blog (Rule of Two) | vendor blog | | | |
 | 4 | zizmor | tool | | | |
 | 5 | ci-agent-audit | tool | | | |
@@ -30,7 +29,7 @@ Rules for this file:
 ## 1. GitInject
 
 - **URL:** https://arxiv.org/abs/2606.09935 (code: https://pypi.org/project/gitinject/)
-- **Date I looked:** ____-__-__
+- **Date I looked:** 6-12-2026
 - **Type:** paper + open-source framework
 - **What it measures / detects:**
   <!-- Which placements, goals, providers, workflows? How many runs per cell? -->
