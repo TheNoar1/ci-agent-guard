@@ -47,20 +47,19 @@ Not an exhaustive attack list, and results are tied to the model versions at the
 - **URL:** https://arxiv.org/pdf/2605.07135
 - **Date I looked:** 6-12-2026
 - **Type:** paper (static taint analysis)
-- **How it defines a vulnerable agentic workflow:**
-  <!-- Copy the idea, in my own words. Compare later with my own "lethal combination". -->
-- **Dataset and results it reports:**
-  <!-- Number of workflows, repos, confirmed findings, precision. -->
-- **What it does not cover:**
-  <!-- Does it measure real attack success? Defences? Runtime behaviour? -->
-- **License:** ____
-- **Code released?:** yes / no / unclear
+- **How it defines a vulnerable agentic workflow:** "Agentic Workflow Injection" (AWI) means untrusted GitHub event text (issue body, PR description, comment) ends up in an agent's prompt or inputs, and that steers the agent or a later script running with the workflow's permissions. It splits this into two patterns: Prompt-to-Agent (the agent itself is steered) and Prompt-to-Script (the agent's output is later trusted by a shell step or script). The attacker is an outsider who can open issues, PRs or comments but can't touch workflow files or secrets.
+- **Dataset and results it reports:**  It studied 1033 AI assisted GitHub Actions, then ran its tool on 13,392 workflows from 10,792 repos. It reported 519 possible vulnerabilities, and the authors checked each by hand, 496 were exploitable under their threat model (95.6% precision, 23 false positives). 343 were new, and 24 maintainers accepted or fixed their reports. Most findings came from issue titles or bodies (86.5%), and most were Prompt-to-Script (84.5%). Only 21 of the 1,033 actions have a built-in check on who can trigger them.
+- **What it does not cover:** It's static analysis only. As far as I know, "confirmed" means the authors judged it exploitable by hand, not that they ran live attacks, so it gives no attack success rates and tests no defences. Recall isn't measured: they sampled 400 alerts from the other tools and found 13 misses. It only knows the actions it has specs for, its script analysis is lightweight, and zizmor isn't among the tools it compares against.
+- **License:** N/A
+- **Code released?:** Not Shown/Unclear
 - **Notes for weeks 10 and 11:**
+- It says "ignore injection attempts" in a prompt isn't a real defense. I should test that myself.
+- Compare its definition with these four ingredients: untrusted trigger, agent step, secret, write permissions.
 
 ## 3. Microsoft Security blog, 5 June 2026 (Rule of Two)
 
 - **URL:** https://microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case
-- **Date I looked:** ____-__-__
+- **Date I looked:** 6-12-2026
 - **Type:** vendor blog (about one product)
 - **What it covers:**
   <!-- The three properties it says not to combine. The attack path it found. Its recommendations. -->
