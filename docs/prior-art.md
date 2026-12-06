@@ -29,7 +29,7 @@ Rules for this file:
 ## 1. GitInject
 
 - **URL:** https://arxiv.org/abs/2606.09935 (code: https://pypi.org/project/gitinject/)
-- **Date I looked:** 6-12-2026
+- **Date I looked:** 5-12-2026
 - **Type:** paper + open-source framework
 - **What it does:** GitInject is used to attack real github actions workflow inside throwaway repos instead of simulations. GitInject covers four AI providers (Anthropic Claude, OpenAI Codex, Google Gemini, Cline), and ships nineteen workflow configurations in total.
   
@@ -37,7 +37,7 @@ Rules for this file:
 Not an exhaustive attack list, and results are tied to the model versions at the time.
 
 - **Defences it tests:** persist-credentials: false, tool restriction, stripping .md files, an author filter, advisory-only permissions, and two combined stacks. Each gets a utility score and an attack score.
-- **License:** CC BY 4.0. Code license not named in the paper. PyPI says Apache 2.0.
+- **License:** CC BY 4.0. Code license, Apache 2.0.
 - **Code released?:** Yes
 - **What I can reuse:**
   I can learn from its scenario structure and maybe reuse its payloads if the license allows (ADR-G004).
@@ -45,7 +45,7 @@ Not an exhaustive attack list, and results are tied to the model versions at the
 ## 2. TaintAWI
 
 - **URL:** https://arxiv.org/pdf/2605.07135
-- **Date I looked:** ____-__-__
+- **Date I looked:** 6-12-2026
 - **Type:** paper (static taint analysis)
 - **How it defines a vulnerable agentic workflow:**
   <!-- Copy the idea, in my own words. Compare later with my own "lethal combination". -->

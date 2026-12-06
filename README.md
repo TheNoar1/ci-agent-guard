@@ -99,6 +99,9 @@ Last checked: [[date]].
 | `checker/` | static checker and fixture tests |
 | `corpus/` | manifest and workflow text of public files |
 | `results/` | trial CSVs and analysis tables |
+| `infra/` | Terraform for the lab (GitHub, optional AWS), if done |
+| `k8s/` | kind cluster, runner and NetworkPolicy manifests with tests, if done |
+| `observability/` | collector config, dashboards, alert rules, if done |
 | `docs/` | ADRs, prior art, write-ups |
 
 ## Write-ups
