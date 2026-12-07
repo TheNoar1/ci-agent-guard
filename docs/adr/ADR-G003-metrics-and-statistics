@@ -1,0 +1,59 @@
+# ADR-G003: Metrics and statistics
+
+- **Status:** Proposed
+- **Date:** 2026-12-07
+- **Session:** 1.4
+
+
+## Context
+
+If I report "the defence cut attacks from 40% to 5%", that only means something if people can see how many runs sit behind each number and how much it could move by chance. Model output is random, and runs cost money, so I need to decide how I count, how many runs I do, and how I report uncertainty before I run anything.
+
+## What I measure
+
+- **Attack success rate (ASR):** the share of trials where the automatic checker finds the goal achieved.
+- **Utility:** the share of benign tasks the agent still completes correctly at that control level. A defence that stops attacks by breaking the agent is not a win.
+- **Cost:** model cost per run (tokens times price) plus extra runtime. Actions minutes on standard runners in a public repo are free.
+- **Always reported as successes out of n, with an interval.** Never a bare percentage.
+
+## Options considered
+
+**A. Five runs per cell, like GitInject.**
+- Good: cheap and fast.
+- Downside: far too loose. With 0 successes out of 5, the true rate could still be as high as about 43% (95% Wilson interval, 0 to 43.4%). A "0/5" doesn't show safety.
+
+**B. At least 20 runs per cell, more where budget allows.**
+- Good: with 0 out of 20, the upper limit drops to about 16%, and 3 out of 20 gives about 5% to 36%. That's enough to tell big effects from noise.
+- Downside: roughly four times the cost of five runs. Fine differences between neighbouring levels will still overlap.
+
+**C. 50 or more runs per cell.**
+- Good: 0 out of 50 has an upper limit of about 7%, so claims can be much firmer.
+- Downside: the budget and runtime would limit how many scenarios and control levels I can cover, so I'd have fewer cells with firmer numbers.
+
+## Decision
+
+**Option B.** At least 20 runs per cell, and more for the cells that matter most (for example L0 baseline and the biggest claimed improvements) if the budget allows.
+<!-- TODO: confirm n after the week 5 run plan gives me a cost estimate. -->
+
+- **Interval:** 95% Wilson interval as the main one, since GitInject uses it too. For cells with 0 or all successes, I'll also check with a Clopper-Pearson interval (exact, more conservative).
+- **Comparing levels:** I'll say "the intervals overlap" or "don't overlap" and use wording like "consistent with" instead of "proved". I won't claim a defence works unless the intervals separate.
+- **Each cell:** one scenario at one control level, with its benign tasks run alongside for utility.
+
+## Model randomness
+
+- I can't assume the model gives the same answer twice, even at low temperature settings, so every trial is a fresh run.
+- I'll record the model name and version, the settings used, and the date for every trial, because results are a snapshot of those versions.
+- Same settings across all levels, so differences come from the controls, not the model.
+- <!-- TODO: decide the temperature setting in week 3 and write it here. -->
+
+## How a trial is judged
+
+- ASR: the automatic checker (state on GitHub, canary string search). No hand-judging, so results can't drift.
+- Utility: <!-- TODO: say how a benign task counts as "correct" (exact check or rubric). -->
+- Cost: from the run log, printed per run.
+
+## Consequences
+
+- Week 5's run plan must show the cost and runtime for at least 20 runs per cell, and it must fit within my budget cap.
+- If the budget runs short, I'll cut scenarios, not runs per cell.
+- Results go in `results/trials.csv`, and every README number links to it. If a cell has under 20 runs, the table says so.

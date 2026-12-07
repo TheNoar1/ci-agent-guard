@@ -1,0 +1,51 @@
+ADR-G004: Reuse of GitInject
+Status: Proposed
+Date: 2026-12-07
+Session: 1.4
+
+Context
+
+GitInject (arXiv 2606.09935, code at github.com/ceferisbarov/GitInject) is the closest existing work to my measurement half. It attacks real GitHub Actions workflows in throwaway repos, with 11 named attack scenarios across five workflows and four providers (Claude, Codex, Gemini, Cline), and it tests a set of countermeasures. It also releases its framework, scenarios and payloads.
+
+I have to decide how much of that I use, because reusing it saves time but ties me to its design, and not reusing it costs time but keeps the project mine.
+
+License check (do this before anything else):
+
+The paper is CC BY 4.0. That covers the text and figures, not the code.
+Apache 2.0 for the code. 
+
+Under Apache 2.0, I can use and modify the code if I keep the license and notices and say what I changed. If the repo says something different, this ADR changes.
+Options considered
+
+A. Reuse its scenarios, payloads and workflows directly.
+
+Good: fastest, and results would be directly comparable with the paper.
+Downside: its workflows use real vendor actions and its own evaluators, so they may not fit my agent and my control ladder. I'd also have to read every payload to check it meets my "harmless payloads only" rule, and I'd be tied to its design and its model versions.
+
+B. Build my own scenarios, inspired by its published categories.
+
+Good: everything fits my definitions (placements, goals, canaries, ladder), and it's clearly my work. Ideas aren't covered by the license.
+Downside: more work, and I could miss attacks it already covers. Results won't be directly comparable with theirs.
+
+C. Both: my own scenarios as the main set, plus a small number of its scenarios as a cross-check.
+
+Good: shows whether my L0 baseline behaves like theirs, which makes my numbers more believable.
+Downside: extra effort to adapt their scenarios, extra license duties, and I have to explain which results come from which set.
+Decision
+
+Option B, with the door open to C later. My scenarios follow my own definitions, and the workbook's goals line up roughly with GitInject's attack classes: canary leak with credential exfiltration, judgment manipulation with the same name, and denial of wallet with availability.
+
+Rules I'll follow either way
+Cite GitInject in the README and in every write-up that builds on its ideas.
+If I copy any code or payload text, keep its license and notices, and mark what I changed.
+Read every payload before using it, and use only harmless ones (marker strings, fake canaries, harmless labels).
+Don't claim to be the first to attack live workflows or to test workflow-level defences. It did both.
+Don't run it against anything I don't own.
+What I'm adding on top
+At least 20 runs per cell with proper intervals, where it ran five.
+A cumulative defence ladder, with each level adding one control.
+
+A checker for the same risk, compared against zizmor and ci-agent-audit.
+Consequences
+Week 4 builds my scenario list from my definitions and credits GitInject's categories as inspiration.
+If I later add Option C, I'll write a short addendum to this ADR with the license check and the list of scenarios used.

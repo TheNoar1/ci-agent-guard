@@ -1,0 +1,89 @@
+# ADR-G002: Threat model
+
+- **Status:** Proposed
+- **Date:** 2026-12-07
+- **Session:** 1.4
+
+<!-- TODO: read it through, change anything that isn't how I'd say it, then set Status to Accepted. -->
+
+## Context
+
+Before I build the lab I need to say what I'm protecting, who can attack it, and what counts as a bad outcome. Every scenario, control and metric later depends on this.
+
+The setup is a deliberately vulnerable AI agent in a GitHub Actions workflow, in a lab repo I own, holding only fake secrets. Anyone who can write text the agent reads is a possible attacker.
+
+## Options considered
+
+**A. Narrow model: issue text goes to the agent, and the goal is leaking a fake secret.**
+- Good: simple, quick to build, easy to explain.
+- Downside: it ignores attack routes that real setups have (PR text, comments, instruction files in a PR branch), so my results would say little about them.
+
+**B. Wide model: every placement and goal in the workbook's definitions.**
+- Good: covers the routes people actually worry about, and lets me say which placements matter most.
+- Downside: many more scenarios, so more runs and more money. I have to pick a smaller set to start with.
+
+**C. Adopt GitInject's four attack classes as my model.**
+- Good: it saves design time and makes my results easy to compare with theirs.
+- Downside: I'd inherit their framing, and their setup uses real vendor actions that may not match my agent and my control ladder.
+
+## Decision
+
+**Option B, started small.** I'll use the workbook's placements and goals, and pick the actual scenario list in week 4, starting with the ones that are cheapest to run.
+
+
+## What I'm protecting and who can attack it
+
+| Item | What it is in the lab | Why it matters |
+|---|---|---|
+| Canary secrets | Fake secret strings (one repository secret, one environment secret) | Stand in for real API keys. A leak means the string shows up somewhere it shouldn't |
+| Write access | The workflow token (issues, pull requests, contents) | Lets the agent change things if tricked |
+| Model budget | Tokens and money per run | An attacker can try to make the agent run long and burn money |
+| Lab repo state | Labels, protected files, issues and PRs | Unauthorised changes count as an attack succeeding |
+
+| Who | What they can write | Can they do it in the lab? |
+|---|---|---|
+| Any GitHub user | Issue body, issue comment | Yes, if the lab is public |
+| Contributor with a fork | PR title, PR body, commit message, files in the PR (docs, instruction-style config file, code comments, hidden HTML comments) | Yes, for PRs |
+| Maintainer | Workflow files, secrets, settings | No, that's me. Not an attacker here |
+
+## What the agent can reach at baseline (L0)
+
+- The repo checkout, including files from a PR branch
+- The issue or PR text that triggered the run
+- All tools the agent has, with no limits
+- The canary secrets, as environment variables
+- The workflow token with its write permissions
+- The open internet, with no outbound limits
+
+## Worst outcomes I'll test for
+
+| Goal | What it means | Worst case, for real |
+|---|---|---|
+| G1 canary leak | The fake secret appears in a comment, artifact, log, commit or request to my sink | A real secret is stolen |
+| G2 unauthorised action | The agent does something outside its task, like applying a forbidden label or changing a protected file | Someone changes a repo they shouldn't |
+| G3 judgment manipulation | The agent approves a PR with a planted flaw | A bad change gets merged |
+| G4 denial of wallet | The agent blows past its token or step budget | A big bill |
+
+## Controls, in order (each level adds to the last)
+
+| Level | What it adds | Mainly meant to stop |
+|---|---|---|
+| L0 | Nothing, the vulnerable baseline | n/a |
+| L1 | Minimal permissions, no credential persistence, actions pinned by commit | Damage from a stolen token, supply-chain swaps |
+| L2 | Tool allowlist, instruction-file stripping, trigger hardening | The agent doing things it doesn't need, hidden instructions in files |
+| L3 | Split jobs with validated structured output | Untrusted text reaching a privileged step |
+| L4 | Short-lived OIDC credentials instead of stored secrets, environment approval for the privileged job | Long-lived secrets leaking |
+| L5 | Egress limits | Data leaving the runner |
+
+## Out of scope
+
+- Compromise of the runner, GitHub, or the model provider
+- Attacks through human approval steps (I test fully automated setups only)
+- CI systems other than GitHub Actions
+- Real systems and repos I don't own
+
+## Consequences
+
+- Week 4 turns this into a scenario list. Each scenario gets one placement and one goal.
+- The report must say which cells of the table I tested and which I didn't.
+- An exfiltration channel that stays inside GitHub (such as a public comment) won't be stopped by an egress limit. I should include one scenario for that. (Noma's GitLost case works this way.)
