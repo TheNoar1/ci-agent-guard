@@ -15,14 +15,14 @@ Rules for this file:
 |---|---|---|---|---|---|
 | 1 | GitInject | paper + tool | High | Yes | Apache License 2.0 |
 | 2 | TaintAWI | paper | High | No | N/A |
-| 3 | Microsoft blog (Rule of Two) | vendor blog | | | |
-| 4 | zizmor | tool | | | |
-| 5 | ci-agent-audit | tool | | | |
-| 6 | Harden-Runner | vendor tool | | | |
-| 7 | GitHub egress firewall | platform feature | | | |
-| 8 | GitHub secure-use reference | official docs | | | |
-| 9 | OWASP GitHub Actions cheat sheet | community guide | | | |
-| 10 | Noma "GitLost" | incident report | | | |
+| 3 | Microsoft blog (Rule of Two) | vendor blog | Medium | N/A | N/A |
+| 4 | zizmor | tool | High | Yes (Open Source) | Not Shown |
+| 5 | ci-agent-audit | tool | High | Yes | MIT |
+| 6 | Harden-Runner | vendor tool | Medium | Partly | Apache 2.0 |
+| 7 | GitHub egress firewall | platform feature | Medium | N/A | N/A |
+| 8 | GitHub secure-use reference | official docs | Medium | N/A | Not Shown |
+| 9 | OWASP GitHub Actions cheat sheet | community guide | Medium | N/A | CC BY-SA 4.0 |
+| 10 | Noma "GitLost" | incident report | Medium | N/A | N/A |
 
 ---
 
