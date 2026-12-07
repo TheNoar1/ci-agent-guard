@@ -1,0 +1,67 @@
+﻿zizmor :  INFO zizmor: ≡ƒîê zizmor 
+v1.33.1
+At line:1 char:1
++ zizmor --offline --persona=pedantic 
+lab/drafts/zizmor-test.yml 2>&1 | ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecifi 
+   ed: ( INFO zizmor: ≡ƒîê zizmor v1.33  
+  .1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeComm 
+   andError
+ 
+ INFO audit: zizmor: ≡ƒîê completed 
+lab\drafts\zizmor-test.yml
+error[excessive-permissions]: overly broad permissions
+ --> lab\drafts\zizmor-test.yml:6:3
+  |
+6 |   issues: write
+  |   ^^^^^^^^^^^^^ issues: write is overly broad at the workflow level
+  |
+  = note: audit confidence ΓåÆ High
+  = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+error[unpinned-uses]: unpinned action reference
+  --> lab\drafts\zizmor-test.yml:11:15
+   |
+11 |       - uses: anthropics/claude-code-action@v1
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence ΓåÆ High
+   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+help[undocumented-permissions]: permissions without explanatory comments
+ --> lab\drafts\zizmor-test.yml:6:3
+  |
+6 |   issues: write
+  |   ^^^^^^^^^^^^^ needs an explanatory comment
+  |
+  = note: audit confidence ΓåÆ High
+  = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#undocumented-permissions
+
+info[anonymous-definition]: workflow or action definition without a name
+ --> lab\drafts\zizmor-test.yml:8:3
+  |
+8 |   triage: 
+  |   ^^^^^^ this job
+  |
+  = note: audit confidence ΓåÆ High
+  = tip: use 'name: ...' to give this job a name
+  = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#anonymous-definition
+
+help[concurrency-limits]: insufficient job-level concurrency limits
+ --> lab\drafts\zizmor-test.yml:2:1
+  |
+2 | / on: 
+3 | |   issues:
+4 | |     types: [opened]
+  | |___________________^ workflow is missing concurrency setting
+...
+8 |     triage: 
+  |     ------ job affected by missing workflow concurrency
+  |
+  = note: audit confidence ΓåÆ High
+  = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#concurrency-limits
+
+6 findings (1 suppressed): 1 informational, 2 low, 0 medium, 2 high

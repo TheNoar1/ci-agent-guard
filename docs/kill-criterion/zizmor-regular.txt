@@ -1,0 +1,26 @@
+﻿zizmor :  INFO zizmor: ≡ƒîê zizmor 
+v1.33.1
+At line:1 char:1
++ zizmor --offline 
+lab/drafts/zizmor-test.yml 2>&1 | 
+Out-File -Encoding ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~
+    + CategoryInfo          : NotSpecifi 
+   ed: ( INFO zizmor: ≡ƒîê zizmor v1.33  
+  .1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeComm 
+   andError
+ 
+ INFO audit: zizmor: ≡ƒîê completed 
+lab\drafts\zizmor-test.yml
+error[unpinned-uses]: unpinned action reference
+  --> lab\drafts\zizmor-test.yml:11:15
+   |
+11 |       - uses: anthropics/claude-code-action@v1
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence ΓåÆ High
+   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+6 findings (5 suppressed): 0 informational, 0 low, 0 medium, 1 high
