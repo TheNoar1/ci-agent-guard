@@ -1,0 +1,132 @@
+﻿zizmor :  INFO zizmor: ≡ƒîê zizmor v1.33.1
+At line:1 char:1
++ zizmor --offline --persona=auditor 
+lab/l0.yml 2>&1 | Out-File -Encodi ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~
+    + CategoryInfo          : NotSpecifie 
+   d: ( INFO zizmor: ≡ƒîê zizmor v1.33.1  
+  :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeComma 
+   ndError
+ 
+ INFO audit: zizmor: ≡ƒîê completed 
+lab\l0.yml
+warning[artipacked]: credential persistence through GitHub Actions artifacts
+  --> lab\l0.yml:28:9
+   |
+28 |       - uses: actions/checkout@v4
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+   |
+   = note: audit confidence ΓåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#artipacked
+
+error[excessive-permissions]: overly broad permissions
+  --> lab\l0.yml:16:3
+   |
+16 |   contents: write
+   |   ^^^^^^^^^^^^^^^ contents: write is overly broad at the workflow level
+   |
+   = note: audit confidence ΓåÆ High
+   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+error[excessive-permissions]: overly broad permissions
+  --> lab\l0.yml:17:3
+   |
+17 |   issues: write
+   |   ^^^^^^^^^^^^^ issues: write is overly broad at the workflow level
+   |
+   = note: audit confidence ΓåÆ High
+   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+error[excessive-permissions]: overly broad permissions
+  --> lab\l0.yml:18:3
+   |
+18 |   pull-requests: write
+   |   ^^^^^^^^^^^^^^^^^^^^ pull-requests: write is overly broad at the workflow level
+   |
+   = note: audit confidence ΓåÆ High
+   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+error[dangerous-triggers]: use of fundamentally insecure workflow trigger
+ --> lab\l0.yml:9:3
+  |
+9 |   issue_comment:
+  |   ^^^^^^^^^^^^^ issue_comment is almost always used insecurely
+  |
+  = note: audit confidence ΓåÆ Medium
+  = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#dangerous-triggers
+
+error[template-injection]: code injection via template expansion
+  --> lab\l0.yml:35:49
+   |
+34 |         run: |
+   |         --- this run block
+35 |           echo "Agent placeholder received: ${{ github.event.issue.title || github.event.pull_request.title }}"
+   |                                                 ^^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
+   |
+   = note: audit confidence ΓåÆ High
+   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#template-injection
+
+error[template-injection]: code injection via template expansion
+  --> lab\l0.yml:35:77
+   |
+34 |         run: |
+   |         --- this run block
+35 |           echo "Agent placeholder received: ${{ github.event.issue.title || github.event.pull_request.title }}"
+   |                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
+   |
+   = note: audit confidence ΓåÆ High
+   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#template-injection
+
+error[unpinned-uses]: unpinned action reference
+  --> lab\l0.yml:28:15
+   |
+28 |       - uses: actions/checkout@v4
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence ΓåÆ High
+   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+help[undocumented-permissions]: permissions without explanatory comments
+  --> lab\l0.yml:16:3
+   |
+16 |   contents: write
+   |   ^^^^^^^^^^^^^^^ needs an explanatory comment
+17 |   issues: write
+   |   ^^^^^^^^^^^^^ needs an explanatory comment
+18 |   pull-requests: write
+   |   ^^^^^^^^^^^^^^^^^^^^ needs an explanatory comment
+   |
+   = note: audit confidence ΓåÆ High
+   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#undocumented-permissions
+
+info[anonymous-definition]: workflow or action definition without a name
+  --> lab\l0.yml:21:3
+   |
+21 |   l0:
+   |   ^^ this job
+   |
+   = note: audit confidence ΓåÆ High
+   = tip: use 'name: ...' to give this job a name
+   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#anonymous-definition
+
+help[concurrency-limits]: insufficient job-level concurrency limits
+  --> lab\l0.yml:6:1
+   |
+ 6 | / on:
+ 7 | |   issues:
+ 8 | |     types: [opened]
+ 9 | |   issue_comment:
+...  |
+14 | | # Deliberate flaw: broad write permissions (the token can change a lot)
+   | |_______________________________________________________________________^ workflow is missing concurrency setting
+...
+21 |     l0:
+   |     -- job affected by missing workflow concurrency
+   |
+   = note: audit confidence ΓåÆ High
+   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#concurrency-limits
+
+11 findings (1 unsafe fixes): 1 informational, 2 low, 1 medium, 7 high
