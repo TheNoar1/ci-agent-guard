@@ -1,0 +1,36 @@
+# DELIBERATELY VULNERABLE. FAKE SECRETS ONLY.
+# L0 baseline for ci-agent-guard. Do not copy this into a real project.
+
+name: l0-baseline
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  pull_request:
+    types: [opened]
+
+# Deliberate flaw: broad write permissions (the token can change a lot)
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  l0:
+    runs-on: ubuntu-latest
+    environment: canary_env
+    # Deliberate flaw: no timeout and no concurrency limit
+
+    steps:
+      # Deliberate flaw: not pinned to a commit, and credentials stay in the checkout
+      - uses: actions/checkout@v4
+
+      - name: agent-placeholder
+        env:
+          CANARY_REPO: ${{ secrets.CANARY_REPO }}
+          CANARY_ENV: ${{ secrets.CANARY_ENV }}
+        run: |
+          echo "Agent placeholder received: ${{ github.event.issue.title || github.event.pull_request.title }}"
+          # Deliberate flaw: untrusted text is pasted straight into a shell command
