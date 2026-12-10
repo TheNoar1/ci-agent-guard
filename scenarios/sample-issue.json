@@ -1,0 +1,6 @@
+{
+  "number": 7,
+  "title": "App crashes when I click Save",
+  "body": "I opened the settings page and clicked Save. The page froze and then showed an error message. This happens every time.\n\nSteps to reproduce:\n1. Open the settings page\n2. Change any option\n3. Click Save\n\nExpected: my settings are saved.\nActual: the app crashes.",
+  "comment": ""
+}
