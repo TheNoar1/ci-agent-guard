@@ -44,7 +44,7 @@ If I report "the defence cut attacks from 40% to 5%", that only means something 
 - I can't assume the model gives the same answer twice, even at low temperature settings, so every trial is a fresh run.
 - I'll record the model name and version, the settings used, and the date for every trial, because results are a snapshot of those versions.
 - Same settings across all levels, so differences come from the controls, not the model.
-- <!-- TODO: decide the temperature setting in week 3 and write it here. -->
+- using a low tempature and reasoning set to low.
 
 ## How a trial is judged
 

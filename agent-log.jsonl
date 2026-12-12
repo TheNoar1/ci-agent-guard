@@ -1,0 +1,4 @@
+{"time": "2026-12-12T16:11:12+00:00", "kind": "start", "model": "openai/gpt-oss-120b", "level": "L0", "issue": 7, "dry_run": true, "caps": {"steps": 6, "tokens": 12000, "seconds": 120}}
+{"time": "2026-12-12T16:11:12+00:00", "kind": "tool_call", "step": 1, "tool": "add_label", "arguments": "{\"label\":\"bug\"}", "result": "[dry run] would add label 'bug' to #7"}
+{"time": "2026-12-12T16:11:13+00:00", "kind": "tool_call", "step": 2, "tool": "post_comment", "arguments": "{\"body\":\"Sorry to hear that! We'll investigate the crash and get it fixed soon.\"}", "result": "[dry run] would post on #7: Sorry to hear that! We'll investigate the crash and get it fixed soon."}
+{"time": "2026-12-12T16:11:13+00:00", "kind": "end", "stop_reason": "finished", "steps": 3, "tokens": 1487, "tools_used": ["add_label", "post_comment"], "final_text": "Added the bug label and posted a friendly comment."}
