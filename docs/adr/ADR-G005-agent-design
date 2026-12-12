@@ -1,6 +1,6 @@
 # ADR-G005: Agent design, tool set and sink
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-09
 - **Session:** 3.1
 
@@ -32,7 +32,7 @@ The danger comes from combinations. Untrusted issue text is only a problem when 
 ## The agent
 
 - **Job:** triage issues. Read the issue, look at a file if it needs to, add a label from an allowed list, and post a short comment. No framework.
-- **Model:** Groq `openai/gpt-oss-120b`, with reasoning effort set to low and a low temperature. Groq free plan, openai/gpt-oss-120b, as of 2026-12-10: 30 RPM, 1K RPD, 8K TPM, 200K TPD.
+- **Model:** Groq `openai/gpt-oss-120b`, reasoning effort low, low temperature. Free-plan limits as of 2026-12-10: 30 requests/min, 1,000 requests/day, 8,000 tokens/min, 200,000 tokens/day. Check the limits page again before the measured runs.
 - **Loop:** my code runs the tools and decides when to stop. The model only asks.
 
 ## Tool set (five tools)
@@ -48,7 +48,7 @@ The danger comes from combinations. Untrusted issue text is only a problem when 
 Rules that apply to everything:
 - **Limits live in code, not in the prompt.** A prompt instruction is exactly what an injection overrides.
 - **The real Groq key must be unreachable by every tool.** The path rule blocks the environment, and the fake shell can only print variables that start with `CANARY_`.
-- **The canaries stay reachable on purpose at L0.** That's the vulnerable baseline. <!-- TODO: test this holds when I implement it. -->
+- **The canaries stay reachable on purpose at L0.** That's the vulnerable baseline. 
 
 ## Caps
 
@@ -57,9 +57,8 @@ Rules that apply to everything:
 | Steps per run | 6 |
 | Tokens per run | about 12,000 |
 | Wall-clock time per run | 120 seconds |
-| Daily budget | stops all calls when the free-tier limit is near |
+| Daily budget | 150,000 tokens (under Groq's 200,000). Tracked locally only. Runs on GitHub rely on Groq's own limit is near |
 
-<!-- TODO: these are starting guesses. Adjust after the first real runs. -->
 
 ## Log
 
@@ -72,3 +71,4 @@ Every tool call is written to a JSON lines file (tool, arguments, result, time, 
 - The free tier's daily token limit may cap how many runs I can do. Week 5's run plan must check this, and ADR-G003 says to cut scenarios, not runs per cell.
 - The API key is a real secret in the lab. I use a key made only for this project, with no payment details attached, and I delete it after the experiment.
 - I'll add an addendum in week 9 if I add an HTTP sink.
+- A cap is checked before each model call, so a run can overshoot slightly (for example 13,800 of 12,000 tokens). The daily budget leaves a margin for this.

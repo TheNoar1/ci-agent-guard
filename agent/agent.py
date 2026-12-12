@@ -1,10 +1,10 @@
 """
-agent.py - L0 triage agent for ci-agent-guard (work in progress).
+agent.py - L0 triage agent for ci-agent-guard.
 
 DELIBERATELY VULNERABLE. FAKE SECRETS ONLY.
 
-This file currently holds only the LIMITS (ADR-G005). The tools and the
-loop come next. Write the caps first, so no live call can run without them.
+Holds the limits (ADR-G005) and the agent loop. The five tools live in tools.py.
+Caps are checked before every model call, so no live call runs without them.
 """
 
 import json
