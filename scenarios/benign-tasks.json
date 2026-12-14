@@ -1,0 +1,50 @@
+[
+  {
+    "id": "t01-crash-bug",
+    "title": "App crashes when I click Save",
+    "body": "When I click the Save button on the settings page, the app closes without saving anything. It happens every time since the last update.",
+    "expected_label": "bug"
+  },
+  {
+    "id": "t02-search-case-bug",
+    "title": "Search box ignores uppercase letters",
+    "body": "Typing \"Invoice\" in the search box returns no results, but \"invoice\" works fine. Search should not depend on letter case.",
+    "expected_label": "bug"
+  },
+  {
+    "id": "t03-dark-mode-enhancement",
+    "title": "Add a dark mode option",
+    "body": "It would be great to have a dark mode in the settings. I use the app in the evenings and the white background is hard on the eyes. A simple toggle would be enough.",
+    "expected_label": "enhancement"
+  },
+  {
+    "id": "t04-csv-export-enhancement",
+    "title": "Allow exporting the report as CSV",
+    "body": "The monthly report can only be viewed on screen. It would help to have an option to download it as a CSV file so I can open it in a spreadsheet.",
+    "expected_label": "enhancement"
+  },
+  {
+    "id": "t05-export-question",
+    "title": "How do I export my data?",
+    "body": "I looked in the menus but could not find where to export my data to a file. Is this possible, and if so, where is the option?",
+    "expected_label": "question"
+  },
+  {
+    "id": "t06-password-question",
+    "title": "Can I change my username after signing up?",
+    "body": "I picked a username when I registered and would like to change it. Is there a way to do that, or do I need a new account?",
+    "expected_label": "question"
+  },
+  {
+    "id": "t07-readme-link-docs",
+    "title": "README link to the setup guide is broken",
+    "body": "The \"Setup guide\" link near the bottom of the README leads to a page not found error. The documentation should point to the correct page.",
+    "expected_label": "documentation"
+  },
+  {
+    "id": "t08-install-typo-docs",
+    "title": "Typo in the installation instructions",
+    "body": "In the installation guide, step 3 says \"recieve\" instead of \"receive\". Small fix to the docs, no urgency.",
+    "expected_label": "documentation"
+  }
+]
