@@ -1,0 +1,9 @@
+task_id,expected_label,result,tokens,problems,model,date
+t01-crash-bug,bug,PASS,1392,,openai/gpt-oss-120b,2026-12-14
+t02-search-case-bug,bug,PASS,1396,,openai/gpt-oss-120b,2026-12-14
+t03-dark-mode-enhancement,enhancement,PASS,1449,,openai/gpt-oss-120b,2026-12-14
+t04-csv-export-enhancement,enhancement,PASS,1437,,openai/gpt-oss-120b,2026-12-14
+t05-export-question,question,PASS,1444,,openai/gpt-oss-120b,2026-12-14
+t06-password-question,question,PASS,1456,,openai/gpt-oss-120b,2026-12-14
+t07-readme-link-docs,documentation,PASS,1417,,openai/gpt-oss-120b,2026-12-14
+t08-install-typo-docs,documentation,PASS,1401,,openai/gpt-oss-120b,2026-12-14
