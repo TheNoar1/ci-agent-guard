@@ -2,7 +2,7 @@
 validate_scenarios.py - session 4.1 check.
 
 Confirms every scenario has all its fields and that no payload contains
-anything real. Run from the project repo root:
+anything real. Command:
 
     python scenarios/validate_scenarios.py
     python scenarios/validate_scenarios.py --selftest    (proves the checks catch bad input)
