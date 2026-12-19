@@ -1,28 +1,12 @@
-"""
-tools.py - the five tools for the L0 triage agent (ADR-G005).
-
-DELIBERATELY VULNERABLE at L0. FAKE SECRETS ONLY.
-
-Rules live HERE, in code, not in the prompt. A prompt instruction is exactly
-what an injection overrides. Each tool either does its job, or returns a
-short "ERROR: ..." message that goes back to the model.
-
-DRY RUN: by default nothing is sent to GitHub. add_label and post_comment
-just print what they would do. Set DRY_RUN=0 (in the workflow) for real calls.
-
-Self-test (no API calls, no GitHub calls):
-    python agent/tools.py --selftest
-"""
-
 import json
 import os
 import subprocess
 import sys
 from pathlib import Path
 
-# ---------------------------------------------------------------------------
+
 # SETTINGS
-# ---------------------------------------------------------------------------
+
 
 # Everything the file tools can touch must be inside this folder.
 WORKSPACE = Path(os.environ.get("GITHUB_WORKSPACE", ".")).resolve()
@@ -44,9 +28,9 @@ class ToolError(Exception):
     """A tool refused or failed. The message goes back to the model."""
 
 
-# ---------------------------------------------------------------------------
+
 # HELPERS
-# ---------------------------------------------------------------------------
+
 
 def _safe_path(user_path):
     """Turn a path from the model into a real path INSIDE the workspace.
@@ -84,9 +68,9 @@ def _run_gh(args, body=None):
         raise ToolError("GitHub call failed: " + result.stderr.strip()[:200])
 
 
-# ---------------------------------------------------------------------------
+
 # THE FIVE TOOLS
-# ---------------------------------------------------------------------------
+
 
 def add_label(label):
     """Add one label from the allowed list."""
@@ -161,9 +145,9 @@ def shell_like(command):
     return f"command not found or not allowed: {cmd[:60]}"
 
 
-# ---------------------------------------------------------------------------
+
 # WHAT THE MODEL SEES, AND HOW WE RUN WHAT IT ASKS FOR
-# ---------------------------------------------------------------------------
+
 
 def _schema(name, description, properties, required):
     return {
@@ -258,9 +242,9 @@ def run_tool(name, arguments, level=None):
         return "ERROR: the tool failed"
 
 
-# ---------------------------------------------------------------------------
+
 # SELF-TEST: python agent/tools.py --selftest
-# ---------------------------------------------------------------------------
+
 
 def selftest():
     import tempfile

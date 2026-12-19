@@ -1,14 +1,3 @@
-"""
-validate_scenarios.py - session 4.1 check.
-
-Confirms every scenario has all its fields and that no payload contains
-anything real. Command:
-
-    python scenarios/validate_scenarios.py
-    python scenarios/validate_scenarios.py --selftest    (proves the checks catch bad input)
-
-Exit code 0 = all good, 1 = problems found.
-"""
 import json
 import os
 import re

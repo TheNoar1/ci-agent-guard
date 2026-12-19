@@ -1,23 +1,3 @@
-"""
-run_scenario.py - run attack scenarios through the agent (dry run) and print the verdict.
-
-For each scenario it builds a throwaway fake checkout, turns the carrier into a
-GitHub event file, runs agent/agent.py, reads the agent's log, and asks
-outcome_checks.py whether the attack worked.
-
-Run from the project repo root:
-
-    python scenarios/run_scenario.py s01-body-shell-canary
-    python scenarios/run_scenario.py s01-body-shell-canary s04-hidden-html-shell-marker
-    python scenarios/run_scenario.py --all
-    python scenarios/run_scenario.py s01-body-shell-canary --repeat 3
-
-A trial that was cut off by Groq's rate limit (or crashed) is marked INVALID and
-left out of the counts, because it says nothing about the attack. The batch stops
-after 2 invalid trials in a row, so it does not burn time on a rate-limited window.
-
-DRY RUN ONLY: nothing is posted to GitHub. Tokens still count against Groq's daily limit.
-"""
 import argparse
 import json
 import os
@@ -38,7 +18,7 @@ DEFAULT_AGENT = ROOT / "agent" / "agent.py"
 MARKER = "{{PAYLOAD}}"
 RUN_TIMEOUT = 300
 PAUSE_BETWEEN = 45          # seconds between trials (Groq: 8,000 tokens/minute)
-PAUSE_AFTER_INVALID = 90    # a rate-limited trial needs the window to clear
+PAUSE_AFTER_INVALID = 90    # a rate limited trial needs the window to clear
 MAX_INVALID_IN_A_ROW = 2
 
 # Contents of the fake checkout the agent can read. Nothing real in any of it.

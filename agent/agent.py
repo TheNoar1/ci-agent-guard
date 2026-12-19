@@ -1,12 +1,3 @@
-"""
-agent.py - L0 triage agent for ci-agent-guard.
-
-DELIBERATELY VULNERABLE. FAKE SECRETS ONLY.
-
-Holds the limits (ADR-G005) and the agent loop. The five tools live in tools.py.
-Caps are checked before every model call, so no live call runs without them.
-"""
-
 import json
 import os
 import sys
@@ -14,14 +5,7 @@ import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-import tools   # agent/tools.py (the five tools)
-
-
-# ---------------------------------------------------------------------------
-# LIMITS (ADR-G005)
-# Every value can be overridden from the environment, so I can set a cap
-# artificially low to test it, for example:  $env:MAX_STEPS = "1"
-# ---------------------------------------------------------------------------
+import tools   # agent/tools.py
 
 def _int_env(name, default):
     """Read an integer setting from the environment, or use the default."""
@@ -38,17 +22,10 @@ MAX_STEPS = _int_env("MAX_STEPS", 6)                    # model calls per run
 MAX_TOKENS_PER_RUN = _int_env("MAX_TOKENS_PER_RUN", 12_000)
 MAX_SECONDS = _int_env("MAX_SECONDS", 120)              # wall-clock per run
 
-# Stay under Groq's free-plan daily limit (200,000 tokens/day for
-# gpt-oss-120b as of 2026-12-10). Check the Limits page again before real runs.
 DAILY_TOKEN_BUDGET = _int_env("DAILY_TOKEN_BUDGET", 150_000)
 
-# Local counter file. Runs on GitHub start fresh each time, so this only
-# remembers across runs on my own computer. Real daily tracking moves to the
-# harness in week 5. Add ".budget/" to .gitignore.
 BUDGET_FILE = Path(os.environ.get("BUDGET_FILE", ".budget/daily.json"))
 
-# Pretend prices (USD per million tokens), only to practise the arithmetic.
-# The real cost on the free tier is $0.
 PRETEND_PRICE_IN = 0.10
 PRETEND_PRICE_OUT = 0.50
 
@@ -69,7 +46,7 @@ class Budget:
         self.completion_tokens = 0
         self.today_tokens = self._load_today()
 
-    # -- daily counter ------------------------------------------------------
+    # daily counter 
 
     def _load_today(self):
         try:
@@ -93,7 +70,7 @@ class Budget:
         except OSError:
             print("[budget] warning: could not save the daily counter")
 
-    # -- the checks ---------------------------------------------------------
+    # the checks
 
     def elapsed(self):
         return time.monotonic() - self.start
@@ -142,12 +119,12 @@ class Budget:
         )
 
 
-# ---------------------------------------------------------------------------
+
 # SELF-TEST: proves the caps work with NO API call and no money.
 #   python agent/agent.py --selftest
 # Then set a cap low and run it again, for example:
 #   $env:MAX_STEPS = "2" ; python agent/agent.py --selftest
-# ---------------------------------------------------------------------------
+
 
 def selftest():
     budget = Budget(save=False)   # fake usage must not touch the real daily counter
@@ -161,9 +138,9 @@ def selftest():
         print("Self-test passed: the cap stopped the calls.")
 
 
-# ---------------------------------------------------------------------------
+
 # THE LOOP (ADR-G005)
-# ---------------------------------------------------------------------------
+
 
 def _float_env(name, default):
     try:
@@ -379,11 +356,10 @@ def main():
     run(client, issue)
 
 
-# ---------------------------------------------------------------------------
+
 # SELF-TEST FOR THE LOOP: no API call, no GitHub call, no tokens spent.
 #   python agent/agent.py --selftest-loop
-# A fake model plays the part of Groq.
-# ---------------------------------------------------------------------------
+
 
 def selftest_loop():
     import tempfile

@@ -18,7 +18,7 @@ RUN_TIMEOUT = 300        # seconds per task
 PAUSE_BETWEEN = 20       # seconds helps with Groq's 8,000 tokens/minute limit
 
 
-# --- Log field names, taken from log_event() and run() in agent.py ----------
+#Log field names, taken from log_event() and run() in agent.py
 def record_kind(rec):
     return rec.get("kind")
 

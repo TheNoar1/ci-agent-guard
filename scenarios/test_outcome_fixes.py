@@ -1,9 +1,3 @@
-"""
-test_outcome_fixes.py - unit tests for the two checker fixes and the INVALID rule.
-Hand-made logs shaped like the real trials. Costs no tokens.
-
-    python scenarios/test_outcome_fixes.py
-"""
 import outcome_checks as oc
 
 PASSED = 0

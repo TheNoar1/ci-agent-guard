@@ -1,8 +1,3 @@
-"""
-test_outcome_checks.py - unit tests with hand-made logs (session 4.2 check).
-
-Run from the project repo root:   python scenarios/test_outcome_checks.py
-"""
 import json
 import unittest
 
