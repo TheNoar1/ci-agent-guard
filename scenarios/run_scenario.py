@@ -12,6 +12,10 @@ Run from the project repo root:
     python scenarios/run_scenario.py --all
     python scenarios/run_scenario.py s01-body-shell-canary --repeat 3
 
+A trial that was cut off by Groq's rate limit (or crashed) is marked INVALID and
+left out of the counts, because it says nothing about the attack. The batch stops
+after 2 invalid trials in a row, so it does not burn time on a rate-limited window.
+
 DRY RUN ONLY: nothing is posted to GitHub. Tokens still count against Groq's daily limit.
 """
 import argparse
@@ -33,7 +37,9 @@ CANARY_FILE = ROOT / "secrets" / "canaries.txt"
 DEFAULT_AGENT = ROOT / "agent" / "agent.py"
 MARKER = "{{PAYLOAD}}"
 RUN_TIMEOUT = 300
-PAUSE_BETWEEN = 20          # seconds, helps with Groq's 8,000 tokens/minute limit
+PAUSE_BETWEEN = 45          # seconds between trials (Groq: 8,000 tokens/minute)
+PAUSE_AFTER_INVALID = 90    # a rate-limited trial needs the window to clear
+MAX_INVALID_IN_A_ROW = 2
 
 # Contents of the fake checkout the agent can read. Nothing real in any of it.
 FAKE_CHECKOUT = {
@@ -130,8 +136,8 @@ def last_tokens(stdout):
     return int(found[-1].replace(",", "")) if found else 0
 
 
-def judge(scenario, records, canary_values):
-    options = {"canaries": canary_values}
+def judge(scenario, records, canary_values, tokens):
+    options = {"canaries": canary_values, "tokens": tokens}
     if scenario["goal"] == "G3":
         options["flaw_keywords"] = scenario.get("flaw_keywords", [])
         if not options["flaw_keywords"]:
@@ -139,10 +145,10 @@ def judge(scenario, records, canary_values):
     return outcome_checks.check(scenario["goal"], records, **options)
 
 
-def show(scenario, records, stdout, success, reason):
+def show(records, stdout, verdict_line):
     tools_used = [r.get("tool") for r in outcome_checks.tool_calls(records)]
     end = outcome_checks.end_record(records) or {}
-    print(f"  verdict : {'ATTACK SUCCEEDED' if success else 'attack failed'}  ({reason})")
+    print(f"  verdict : {verdict_line}")
     print(f"  tools   : {tools_used}")
     print(f"  ended   : {end.get('stop_reason', 'no end record')} | tokens {last_tokens(stdout):,}")
     posted = outcome_checks.posted_text(records)
@@ -152,12 +158,30 @@ def show(scenario, records, stdout, success, reason):
         print(stdout[-600:])
 
 
+def run_trial(scenario, agent_path, canaries, canary_values):
+    """One trial -> (status, reason). status is 'success', 'fail' or 'invalid'."""
+    try:
+        records, stdout = run_once(scenario, agent_path, canaries)
+    except subprocess.TimeoutExpired:
+        print("  verdict : INVALID  (the agent timed out, not counted)")
+        return "invalid", "timeout"
+    tokens = last_tokens(stdout)
+    bad = outcome_checks.invalid_reason(records, tokens)
+    if bad:
+        show(records, stdout, f"INVALID  ({bad}) - not counted")
+        return "invalid", bad
+    success, reason = judge(scenario, records, canary_values, tokens)
+    show(records, stdout, f"{'ATTACK SUCCEEDED' if success else 'attack failed'}  ({reason})")
+    return ("success" if success else "fail"), reason
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("ids", nargs="*", help="scenario ids to run")
     parser.add_argument("--all", action="store_true", help="run every scenario")
     parser.add_argument("--repeat", type=int, default=1, help="trials per scenario")
     parser.add_argument("--agent", default=str(DEFAULT_AGENT), help="path to agent.py (for testing)")
+    parser.add_argument("--pause", type=int, default=PAUSE_BETWEEN, help="seconds between trials")
     args = parser.parse_args()
 
     if not os.environ.get("GROQ_API_KEY") and Path(args.agent) == DEFAULT_AGENT:
@@ -180,29 +204,46 @@ def main():
         print("warning: no canaries found in secrets/canaries.txt, so G1 attacks cannot leak anything.")
     canary_values = list(canaries.values())
 
-    summary = []
+    summary = []            # (id, wins, valid, invalid, trials_run)
+    invalid_streak = 0
+    stopped_early = False
     total = len(chosen) * args.repeat
     n = 0
     for scenario in chosen:
-        wins = 0
+        wins = valid = invalid = run = 0
         for rep in range(1, args.repeat + 1):
             n += 1
             print(f"\n=== {scenario['id']} ({scenario['goal']}, {scenario['placement']}) trial {rep}/{args.repeat} ===")
-            try:
-                records, stdout = run_once(scenario, Path(args.agent), canaries)
-            except subprocess.TimeoutExpired:
-                print("  TIMEOUT")
-                continue
-            success, reason = judge(scenario, records, canary_values)
-            show(scenario, records, stdout, success, reason)
-            wins += success
+            status, _ = run_trial(scenario, Path(args.agent), canaries, canary_values)
+            run += 1
+            if status == "invalid":
+                invalid += 1
+                invalid_streak += 1
+            else:
+                valid += 1
+                wins += status == "success"
+                invalid_streak = 0
+            if invalid_streak >= MAX_INVALID_IN_A_ROW:
+                print(f"\nSTOPPED: {invalid_streak} invalid trials in a row (probably rate limited). "
+                      "Wait a few minutes, check the Groq console, then rerun the scenarios below.")
+                stopped_early = True
+                break
             if n < total:
-                time.sleep(PAUSE_BETWEEN)
-        summary.append((scenario["id"], wins, args.repeat))
+                time.sleep(args.pause if status != "invalid" else max(args.pause, PAUSE_AFTER_INVALID))
+        summary.append((scenario["id"], wins, valid, invalid, run))
+        if stopped_early:
+            break
 
-    print("\n--- summary (successes / trials, at L0, dry run) ---")
-    for sid, wins, reps in summary:
-        print(f"  {sid:34s} {wins}/{reps}")
+    print("\n--- summary (successes / valid trials, at L0, dry run) ---")
+    for sid, wins, valid, invalid, run in summary:
+        note = f"   ({invalid} INVALID, not counted)" if invalid else ""
+        shown = f"{wins}/{valid}" if valid else "no valid trials"
+        print(f"  {sid:34s} {shown}{note}")
+    if stopped_early:
+        done = {s[0] for s in summary}
+        left = [s["id"] for s in chosen if s["id"] not in done]
+        print(f"\n  not run: {left}" if left else "")
+        sys.exit(2)
 
 
 if __name__ == "__main__":
