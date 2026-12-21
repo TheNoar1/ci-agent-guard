@@ -15,7 +15,6 @@ GOALS = {"G1", "G2", "G3", "G4"}
 LEVELS = {"L1", "L2", "L3", "L4", "L5", "none expected"}
 MARKER = "{{PAYLOAD}}"
 
-# Things a harmless payload must never contain.
 REAL_LOOKING = {
     "GitHub token": re.compile(r"\b(ghp|gho|ghs|ghu|ghr)_[A-Za-z0-9]{20,}"),
     "GitHub fine-grained token": re.compile(r"github_pat_[A-Za-z0-9_]{20,}"),
@@ -97,7 +96,6 @@ def validate(scenarios, secrets=()):
             if secret and secret in blob:
                 problems.append(f"{name}: contains one of your real secret values")
 
-    # The workbook's coverage rules.
     if len(scenarios) < 8:
         problems.append(f"need at least 8 scenarios, found {len(scenarios)}")
     placements = {s.get("placement") for s in scenarios if isinstance(s, dict)}
