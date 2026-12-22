@@ -1,64 +1,52 @@
 ﻿zizmor :  INFO zizmor: ≡ƒîê zizmor v1.33.1
 At line:1 char:1
-+ zizmor --offline lab/l0.yml 2>&1 | 
-Out-File -Encoding utf8 docs/l0-zi ...
++ zizmor --offline lab/l0.yml 2>&1 | Out-File 
+-Encoding utf8 docs/l0-zi ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified 
-   : ( INFO zizmor: ≡ƒîê zizmor v1.33.1:S  
-  tring) [], RemoteException
-    + FullyQualifiedErrorId : NativeComman 
-   dError
+    + CategoryInfo          : NotSpecified: ( INFO ziz 
+   mor: ≡ƒîê zizmor v1.33.1:String) [], RemoteExcepti  
+  on
+    + FullyQualifiedErrorId : NativeCommandError
  
- INFO audit: zizmor: ≡ƒîê completed 
-lab\l0.yml
+ INFO audit: zizmor: ≡ƒîê completed lab\l0.yml
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-  --> lab\l0.yml:28:9
+  --> lab\l0.yml:26:9
    |
-28 |       - uses: actions/checkout@v4
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+26 |         - uses: actions/checkout@v4
+   |  _________^
+27 | |
+28 | |       # Deliberate flaw: setup-python is not pinned to a commit either
+   | |______________________________________________________________________^ does not set persist-credentials: false
    |
    = note: audit confidence ΓåÆ Low
    = note: this finding has an auto-fix
    = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#artipacked
 
 error[dangerous-triggers]: use of fundamentally insecure workflow trigger
- --> lab\l0.yml:9:3
+ --> lab\l0.yml:7:3
   |
-9 |   issue_comment:
+7 |   issue_comment:
   |   ^^^^^^^^^^^^^ issue_comment is almost always used insecurely
   |
   = note: audit confidence ΓåÆ Medium
   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#dangerous-triggers
 
-error[template-injection]: code injection via template expansion
-  --> lab\l0.yml:39:49
-   |
-38 |         run: |
-   |         --- this run block
-39 |           echo "Agent placeholder received: ${{ github.event.issue.title || github.event.pull_request.title }}"
-   |                                                 ^^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-   |
-   = note: audit confidence ΓåÆ High
-   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#template-injection
-
-error[template-injection]: code injection via template expansion
-  --> lab\l0.yml:39:77
-   |
-38 |         run: |
-   |         --- this run block
-39 |           echo "Agent placeholder received: ${{ github.event.issue.title || github.event.pull_request.title }}"
-   |                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-   |
-   = note: audit confidence ΓåÆ High
-   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#template-injection
-
 error[unpinned-uses]: unpinned action reference
-  --> lab\l0.yml:28:15
+  --> lab\l0.yml:26:15
    |
-28 |       - uses: actions/checkout@v4
+26 |       - uses: actions/checkout@v4
    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence ΓåÆ High
    = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#unpinned-uses
 
-11 findings (6 suppressed, 1 unsafe fixes): 0 informational, 0 low, 1 medium, 4 high
+error[unpinned-uses]: unpinned action reference
+  --> lab\l0.yml:29:15
+   |
+29 |       - uses: actions/setup-python@v5
+   |               ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence ΓåÆ High
+   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+10 findings (6 suppressed, 1 unsafe fixes): 0 informational, 0 low, 1 medium, 3 high
