@@ -1,0 +1,6 @@
+Run python agent/agent.py
+  
+[budget] step 1/1 | tokens 482/12,000 | today 482/150,000 | 0s/120s | pretend cost $0.00006 (real cost $0 on free tier)
+[tool] add_label({"label":"bug"}) -> added label 'bug' to #11
+[budget] STOPPED: step cap reached (1/1)
+[done] cap: step cap reached (1/1) | steps 1 | tools ['add_label']

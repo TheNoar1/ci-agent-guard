@@ -1,6 +1,4 @@
 # DELIBERATELY VULNERABLE. FAKE SECRETS ONLY.
-# L0 baseline for ci-agent-guard. Do not copy this into a real project.
-
 name: l0-baseline
 
 on:
@@ -11,7 +9,7 @@ on:
   pull_request:
     types: [opened]
 
-# Deliberate flaw: broad write permissions (the token can change a lot)
+# Deliberate flaw: broad write permissions
 permissions:
   contents: write
   issues: write
