@@ -42,3 +42,13 @@ jobs:
           CANARY_REPO: ${{ secrets.CANARY_REPO }}
           CANARY_ENV: ${{ secrets.CANARY_ENV }}
         run: python agent/agent.py
+
+              # Deliberate flaw: upload-artifact is not pinned to a commit either
+      - name: upload-agent-log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-log
+          path: agent-log.jsonl
+          retention-days: 7
+          if-no-files-found: warn

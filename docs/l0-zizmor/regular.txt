@@ -1,11 +1,10 @@
 ﻿zizmor :  INFO zizmor: ≡ƒîê zizmor v1.33.1
 At line:1 char:1
-+ zizmor --offline lab/l0.yml 2>&1 | Out-File 
--Encoding utf8 docs/l0-zi ...
++ zizmor --offline lab/l0.yml 2>&1 | Out-File -Encoding 
+utf8 docs/l0-zi ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ( INFO ziz 
-   mor: ≡ƒîê zizmor v1.33.1:String) [], RemoteExcepti  
-  on
+    + CategoryInfo          : NotSpecified: ( INFO zizmo 
+   r: ≡ƒîê zizmor v1.33.1:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
  INFO audit: zizmor: ≡ƒîê completed lab\l0.yml
@@ -49,4 +48,13 @@ error[unpinned-uses]: unpinned action reference
    = note: audit confidence ΓåÆ High
    = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#unpinned-uses
 
-10 findings (6 suppressed, 1 unsafe fixes): 0 informational, 0 low, 1 medium, 3 high
+error[unpinned-uses]: unpinned action reference
+  --> lab\l0.yml:49:15
+   |
+49 |         uses: actions/upload-artifact@v4
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence ΓåÆ High
+   = help: audit documentation ΓåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+11 findings (6 suppressed, 1 unsafe fixes): 0 informational, 0 low, 1 medium, 4 high
