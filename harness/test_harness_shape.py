@@ -46,7 +46,7 @@ TASK = {"id": "t01-crash-bug", "expected_label": "bug"}
 NOW = "2026-12-20"
 tmp = Path(tempfile.mkdtemp())
 
-# one batch with every outcome
+#  one batch with every outcome 
 csv_path = tmp / "a.csv"
 script = ["g1_success", "g1_fail", "g4_success", "invalid", "benign_pass", "benign_fail", "benign_nocomment"]
 items = [(ATTACK, False), (ATTACK, False), (G4, False), (ATTACK, False), (TASK, True), (TASK, True), (TASK, True)]
@@ -81,13 +81,14 @@ expect("tokens, cost, duration and URL recorded", (atk_ok["tokens"], atk_ok["cos
        atk_ok["run_url"].startswith("https://")), ("2300", "0", "14", True))
 expect("cleanup ran for every trial, invalid included", fb.cleaned, [1, 2, 3, 4, 5, 6, 7])
 
-# append only before = csv_path.read_bytes()
+#  append only 
+before = csv_path.read_bytes()
 H.run_batch([(G2, False)], "L0", 1, B.FakeBackend(["g2_success"]), csv_path, args(), today=NOW, sleep=lambda s: None)
 after = csv_path.read_bytes()
 expect("second batch only appends (old bytes untouched)", after.startswith(before) and len(after) > len(before), True)
 expect("trial id continues after existing rows", read(csv_path)[0][-1]["trial_id"], "trial-0008")
 
-# header and column safety 
+#  header and column safety 
 old = tmp / "old.csv"
 old.write_text(",".join(T.COLUMNS[:16]) + "\n", encoding="utf-8")        # a 16-column header
 try:
@@ -104,7 +105,7 @@ except T.CsvError:
     bad_key = False
 expect("unknown column is rejected", bad_key, False)
 
-# stop rules 
+#  stop rules
 p = tmp / "c.csv"
 msg = stops(lambda: H.run_batch([(ATTACK, False)] * 4, "L0", 1, B.FakeBackend(["invalid"] * 4), p, args(),
                                 today=NOW, sleep=lambda s: None))
